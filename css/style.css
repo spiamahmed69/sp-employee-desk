@@ -1,0 +1,110 @@
+/* SP Employee Desk — office registry identity: slate navy + copper on warm paper */
+:root{
+  --paper:#f6f2ea; --card:#fffdf8; --ink:#22303c; --ink-soft:#4a5a68; --muted:#6b7a88;
+  --navy:#1d3a5f; --navy-2:#274b76; --copper:#b4652a; --copper-dark:#8f4f1f; --copper-soft:#f6e3d3;
+  --sage:#3e7a5e; --sage-soft:#e2efe7; --red:#a3271f; --red-soft:#fbe7e4; --amber:#8a6100; --amber-soft:#fdf3d7;
+  --line:#ddd3c2; --line-2:#c9bda6; --radius:12px;
+  --font-head:Georgia,"Times New Roman",serif;
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+h1,h2,h3{font-family:var(--font-head);color:var(--navy);line-height:1.25;margin:0 0 .5em}
+h1{font-size:2.1rem} h2{font-size:1.45rem} h3{font-size:1.15rem}
+p{margin:0 0 .8em}
+a{color:var(--navy-2)}
+a:hover{color:var(--copper)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:8px 14px;z-index:10}
+.skip:focus{left:8px;top:8px;color:#fff}
+.site-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.header-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.brand b{display:block;font-family:var(--font-head);font-size:1.15rem;line-height:1.2}
+.brand span span{display:block;font-size:.8rem;color:#c8d6e5}
+.brand-mark{background:var(--copper);border-radius:8px;padding:6px;display:flex}
+.main-nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.main-nav a{color:#dbe6f2;text-decoration:none;padding:7px 11px;border-radius:8px;font-size:.95rem}
+.main-nav a:hover,.main-nav a.active{background:rgba(255,255,255,.14);color:#fff}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 62%,#2f5d8a 100%);color:#fff;padding:44px 0 40px}
+.hero h1{color:#fff;font-size:2.4rem;margin:.1em 0 .3em}
+.hero .lead{color:#dbe6f2;font-size:1.08rem;max-width:56ch}
+.hero .honest{color:#c8d6e5;font-size:.92rem;max-width:60ch}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;color:var(--copper);margin:0}
+.hero .eyebrow{color:#e8b07e}
+.hero-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start}
+.hero-card{background:var(--card);color:var(--ink);border-radius:var(--radius);padding:20px 22px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.hero-card .hc-label{font-size:.85rem;color:var(--muted);margin:0 0 4px}
+.hero-card .hc-big{font-family:var(--font-head);font-size:1.7rem;color:var(--navy);margin:0 0 6px}
+.hero-card p{margin:0 0 6px}
+.tag{display:inline-block;background:var(--copper-soft);color:var(--copper-dark);border:1px solid #e5c3a5;border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:600}
+.page-hero{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:36px 0 30px}
+.page-hero h1{color:#fff}
+.page-hero .lead{color:#dbe6f2;max-width:60ch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:22px 0}
+.sub{color:var(--ink-soft);font-size:.95rem}
+.notice{background:var(--sage-soft);border:1px solid #bcd8c6;color:#1f4d33;border-radius:10px;padding:10px 14px;margin:18px 0}
+.notice.error{background:var(--red-soft);border-color:#eec4bf;color:#6d1a14}
+.btn{display:inline-block;background:var(--copper);color:#fff;border:1px solid var(--copper);border-radius:9px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--copper-dark);border-color:var(--copper-dark);color:#fff}
+.btn-ghost{background:#fff;color:var(--navy);border:1px solid var(--line-2)}
+.btn-ghost:hover{background:#f1ece1;color:var(--navy);border-color:var(--navy)}
+.btn-danger{background:#fff;color:var(--red);border:1px solid #d8a49e}
+.btn-danger:hover{background:var(--red-soft);color:var(--red)}
+.btn-small{padding:5px 10px;font-size:.88rem;border-radius:7px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:16px 0}
+.stat{background:#fbf8f1;border:1px solid var(--line);border-radius:10px;padding:14px 12px;text-align:center}
+.stat-num{display:block;font-family:var(--font-head);font-size:1.5rem;color:var(--navy)}
+.stat-label{font-size:.82rem;color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:26px 0 0}
+.tab{background:#ece5d4;border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;padding:10px 18px;font:inherit;font-weight:600;color:var(--ink-soft);cursor:pointer}
+.tab.active{background:var(--card);color:var(--navy);border-bottom:2px solid var(--copper)}
+.tab-panel{margin-top:0;border-radius:0 12px 12px 12px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:12px}
+.field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:9px 11px;border:1px solid var(--line-2);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--navy-2);outline-offset:1px}
+.form-error{color:var(--red);font-weight:600}
+.search-box{flex:1;min-width:200px;padding:9px 11px;border:1px solid var(--line-2);border-radius:8px;font:inherit;background:#fff}
+.file-btn{cursor:pointer}
+.table-wrap{overflow-x:auto;margin:12px 0}
+.data-table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:640px}
+.data-table th,.data-table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.data-table thead th{background:var(--navy);color:#fff;font-family:var(--font-head);font-size:.92rem}
+.data-table tbody tr:nth-child(even){background:#faf6ec}
+.data-table input[type="number"]{width:90px;padding:6px 8px;border:1px solid var(--line-2);border-radius:7px;font:inherit}
+.status-btn{padding:5px 9px;border-radius:7px;border:1px solid var(--line-2);background:#fff;font:inherit;font-size:.85rem;cursor:pointer}
+.status-btn.on-present{background:var(--sage);color:#fff;border-color:var(--sage)}
+.status-btn.on-absent{background:var(--red);color:#fff;border-color:var(--red)}
+.status-btn.on-leave{background:var(--amber);color:#fff;border-color:var(--amber)}
+.status-btn.on-half{background:var(--navy);color:#fff;border-color:var(--navy)}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.badge-present{background:var(--sage-soft);color:#1f4d33}
+.badge-absent{background:var(--red-soft);color:#6d1a14}
+.badge-leave{background:var(--amber-soft);color:#6b4a00}
+.badge-half{background:#dde7f2;color:var(--navy)}
+.badge-pending{background:var(--amber-soft);color:#6b4a00}
+.badge-approved{background:var(--sage-soft);color:#1f4d33}
+.badge-rejected{background:var(--red-soft);color:#6d1a14}
+.badge-sample{background:var(--copper-soft);color:var(--copper-dark)}
+.empty{color:var(--muted);font-style:italic}
+.salary-total{font-size:1.1rem}
+.payslip{border:2px solid var(--navy);border-radius:10px;padding:22px;max-width:560px;background:#fff}
+.payslip h3{margin-bottom:2px}
+.payslip table{width:100%;border-collapse:collapse;margin:12px 0}
+.payslip td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.payslip td:last-child{text-align:right}
+.site-footer{background:var(--navy);color:#c8d6e5;margin-top:40px;padding:28px 0}
+.site-footer a{color:#fff}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+.footer-grid p{margin:0 0 .5em;font-size:.93rem}
+@media print{
+  body{background:#fff}
+  .site-header,.site-footer,.tabs,.toolbar,.skip,.hero,.page-hero,.panel:not(#tab-salary){display:none !important}
+  #tab-salary{display:block !important;border:none;margin:0;padding:0}
+  #payslipArea{display:block !important}
+  .payslip{border:1px solid #000;max-width:100%}
+}

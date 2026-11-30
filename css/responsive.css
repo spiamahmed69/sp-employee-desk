@@ -1,0 +1,19 @@
+/* SP Employee Desk — responsive */
+@media (max-width: 900px){
+  .hero-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (max-width: 600px){
+  body{font-size:15px}
+  h1{font-size:1.7rem}
+  .hero h1{font-size:1.9rem}
+  .form-row{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .panel{padding:16px}
+  .header-inner{padding:8px 14px;gap:10px}
+  .main-nav{margin-left:0}
+  .main-nav a{padding:6px 8px;font-size:.88rem}
+  .tab{padding:8px 12px;font-size:.9rem}
+  .data-table{min-width:560px}
+}
