@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-site-verification" content="HESccmGz8hg_dftwj8ynqnFY2fNZpJ9VfKGwo3sAfIE">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Directory, Attendance & Leave Tracker | SP Employee Desk — SP Siam Ahmed Project</title>
+<meta name="description" content="Manage a small team in your browser: employee directory, daily attendance, leave balances and salary payslips. Free, no sign-up, nothing uploaded. An SP Siam Ahmed project.">
+<link rel="canonical" href="https://spiamahmed69.github.io/sp-employee-desk/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="SP Siam Ahmed">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Employee Directory, Attendance & Leave Tracker | SP Employee Desk — SP Siam Ahmed Project">
+<meta property="og:description" content="Manage a small team in your browser: employee directory, daily attendance, leave balances and salary payslips. Free, no sign-up, nothing uploaded. An SP Siam Ahmed project.">
+<meta property="og:url" content="https://spiamahmed69.github.io/sp-employee-desk/">
+<meta property="og:image" content="https://spiamahmed69.github.io/sp-employee-desk/favicon.svg">
+<meta property="og:site_name" content="SP Employee Desk">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Employee Directory, Attendance & Leave Tracker | SP Employee Desk">
+<meta name="twitter:description" content="Manage a small team in your browser: employee directory, daily attendance, leave balances and salary payslips. Free, no sign-up, nothing uploaded. An SP Siam Ahmed project.">
+<meta name="theme-color" content="#1d3a5f">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "SP Employee Desk", "url": "https://spiamahmed69.github.io/sp-employee-desk/", "description": "Employee directory, attendance marking, leave tracking and salary summaries for a small business — all in the browser, nothing uploaded.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "SP Siam Ahmed", "jobTitle": "Full Stack Web Developer", "worksFor": {"@type": "Organization", "name": "Nlith Agency", "url": "https://nlith-agency.netlify.app/"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://spiamahmed69.github.io/sp-employee-desk/"}, {"@type": "ListItem", "position": 2, "name": "Employee Directory, Attendance & Leave Tracker", "item": "https://spiamahmed69.github.io/sp-employee-desk/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the employee desk</a>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>SP Employee Desk</b><span>Directory · Attendance · Leave · Salary</span></span></a>
+<nav class="main-nav" aria-label="Main navigation">
+<a href="index.html" data-nav="index">Employee desk</a><a href="features.html" data-nav="features">Features</a><a href="how-to.html" data-nav="howto">How to use</a><a href="faq.html" data-nav="faq">FAQ</a><a href="developer.html" data-nav="developer">Developer</a>
+</nav></div></header>
+<main id="main">
+
+<section class="hero"><div class="wrap"><div class="hero-grid"><div>
+<p class="eyebrow">Business · People · A Nlith Agency project</p>
+<h1>Every employee, one tidy desk</h1>
+<p class="lead">Keep your team directory, mark daily attendance, track leave and work out monthly pay — all in this browser. Nothing is uploaded anywhere; your data stays on your own device.</p>
+<p class="honest">Single-user tool, no accounts and no sync. Start empty, or load the clearly labelled sample team to see how it works — you can delete it any time.</p>
+</div><div class="hero-card" aria-label="Example summary">
+<p class="hc-label">This month, at a glance</p>
+<p class="hc-big" id="heroCount">0 employees</p>
+<p id="heroSalary">Monthly salary total: ৳0</p>
+<p id="heroToday">Today: no attendance marked yet</p>
+<span class="tag">Saved on this device only</span>
+</div></div></div></section>
+
+<div class="wrap">
+<div class="notice" id="notice" role="status" hidden></div>
+
+<section class="panel" aria-labelledby="dash-h">
+<h2 id="dash-h">Today's desk</h2>
+<div class="stat-grid" id="statGrid">
+<div class="stat"><span class="stat-num" id="statEmployees">0</span><span class="stat-label">Employees</span></div>
+<div class="stat"><span class="stat-num" id="statPresent">0</span><span class="stat-label">Present today</span></div>
+<div class="stat"><span class="stat-num" id="statAbsent">0</span><span class="stat-label">Absent today</span></div>
+<div class="stat"><span class="stat-num" id="statLeave">0</span><span class="stat-label">On leave today</span></div>
+<div class="stat"><span class="stat-num" id="statPending">0</span><span class="stat-label">Leave requests pending</span></div>
+<div class="stat"><span class="stat-num" id="statSalary">৳0</span><span class="stat-label">Monthly salary total</span></div>
+</div>
+<div class="toolbar">
+<button class="btn" id="loadSample" type="button">Load sample team</button>
+<button class="btn btn-ghost" id="exportJson" type="button">Export all data (JSON)</button>
+<button class="btn btn-ghost" id="exportEmpCsv" type="button">Export employees (CSV)</button>
+<button class="btn btn-ghost" id="exportAttCsv" type="button">Export attendance (CSV)</button>
+<label class="btn btn-ghost file-btn">Import JSON<input type="file" id="importJson" accept="application/json,.json" hidden></label>
+<button class="btn btn-danger" id="clearAll" type="button">Delete all data</button>
+</div>
+<p class="sub">Sample team members are generic made-up names, clearly marked “Sample”, only for trying the tool. They are not real people.</p>
+</section>
+
+<div class="tabs" role="tablist" aria-label="Employee desk sections">
+<button class="tab active" role="tab" aria-selected="true" data-tab="employees" type="button">Employees</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="attendance" type="button">Attendance</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="leave" type="button">Leave</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="salary" type="button">Salary &amp; payslips</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="settings" type="button">Settings</button>
+</div>
+
+<section class="panel tab-panel" id="tab-employees" role="tabpanel" aria-labelledby="emp-h">
+<h2 id="emp-h">Employee directory</h2>
+<p class="sub">Add each person once. Employee ID must be unique — it is used to link attendance and leave records.</p>
+<form id="empForm" onsubmit="return false">
+<div class="form-row">
+<div class="field"><label for="empName">Full name *</label><input id="empName" type="text" placeholder="e.g. Rahim Uddin" autocomplete="name"></div>
+<div class="field"><label for="empCode">Employee ID *</label><input id="empCode" type="text" placeholder="e.g. EMP-001" autocomplete="off"></div>
+</div>
+<div class="form-row">
+<div class="field"><label for="empDept">Department *</label><select id="empDept"><option value="">Choose…</option><option>Administration</option><option>Accounts</option><option>Sales</option><option>Production</option><option>Support</option><option>Other</option></select></div>
+<div class="field"><label for="empDesig">Designation *</label><input id="empDesig" type="text" placeholder="e.g. Sales Executive"></div>
+</div>
+<div class="form-row">
+<div class="field"><label for="empPhone">Phone</label><input id="empPhone" type="tel" placeholder="e.g. 01XXXXXXXXX" autocomplete="tel"></div>
+<div class="field"><label for="empEmail">Email</label><input id="empEmail" type="email" placeholder="e.g. name@example.com" autocomplete="email"></div>
+</div>
+<div class="form-row">
+<div class="field"><label for="empJoin">Join date *</label><input id="empJoin" type="date"></div>
+<div class="field"><label for="empSalary">Monthly salary (৳) *</label><input id="empSalary" type="number" min="0" step="1" placeholder="e.g. 25000"></div>
+</div>
+<p class="form-error" id="empError" role="alert" hidden></p>
+<div class="toolbar">
+<button class="btn" id="empSave" type="button">Add employee</button>
+<button class="btn btn-ghost" id="empCancel" type="button" hidden>Cancel edit</button>
+</div>
+</form>
+<div class="toolbar">
+<input class="search-box" id="empSearch" type="search" placeholder="Search by name or employee ID…" aria-label="Search employees">
+<select id="empDeptFilter" aria-label="Filter by department"><option value="">All departments</option><option>Administration</option><option>Accounts</option><option>Sales</option><option>Production</option><option>Support</option><option>Other</option></select>
+<select id="empSort" aria-label="Sort employees"><option value="name">Sort: Name A–Z</option><option value="join">Sort: Join date (oldest first)</option><option value="salary-desc">Sort: Salary (highest first)</option><option value="salary-asc">Sort: Salary (lowest first)</option></select>
+</div>
+<div class="table-wrap"><table class="data-table" id="empTable">
+<thead><tr><th>Name</th><th>ID</th><th>Department</th><th>Designation</th><th>Phone</th><th>Join date</th><th>Salary (৳)</th><th>Actions</th></tr></thead>
+<tbody id="empTableBody"></tbody>
+</table></div>
+<p class="empty" id="empEmpty">No employees yet. Add your first employee above, or load the sample team to try the tool.</p>
+</section>
+
+<section class="panel tab-panel" id="tab-attendance" role="tabpanel" hidden>
+<h2>Attendance</h2>
+<p class="sub">Mark one status per employee per day. Half Day counts as half a present day in the monthly percentage. Formula: (Present + 0.5 × Half Day) ÷ days with a record × 100.</p>
+<div class="form-row">
+<div class="field"><label for="attDate">Date</label><input id="attDate" type="date"></div>
+<div class="field"><label>&nbsp;</label><button class="btn" id="attAllPresent" type="button">Mark everyone present</button></div>
+</div>
+<div class="table-wrap"><table class="data-table" id="attTable">
+<thead><tr><th>Employee</th><th>Present</th><th>Absent</th><th>Leave</th><th>Half Day</th><th>Current status</th></tr></thead>
+<tbody id="attTableBody"></tbody>
+</table></div>
+<h3>Monthly attendance percentage</h3>
+<div class="form-row">
+<div class="field"><label for="attMonth">Month</label><input id="attMonth" type="month"></div>
+</div>
+<div class="table-wrap"><table class="data-table">
+<thead><tr><th>Employee</th><th>Present</th><th>Absent</th><th>Leave</th><th>Half Day</th><th>Days recorded</th><th>Attendance %</th></tr></thead>
+<tbody id="attMonthBody"></tbody>
+</table></div>
+<p class="empty" id="attEmpty">Add employees first to mark attendance.</p>
+</section>
+
+<section class="panel tab-panel" id="tab-leave" role="tabpanel" hidden>
+<h2>Leave tracker</h2>
+<p class="sub">Annual leave balance = yearly allowance (default 20 days, change it in Settings) minus approved Annual leave days taken this year. Leave days are counted as calendar days from the start date to the end date, inclusive. Sick, Casual and Unpaid leave do not use the annual balance.</p>
+<form id="leaveForm" onsubmit="return false">
+<div class="form-row">
+<div class="field"><label for="leaveEmp">Employee *</label><select id="leaveEmp"></select></div>
+<div class="field"><label for="leaveType">Leave type *</label><select id="leaveType"><option>Annual</option><option>Sick</option><option>Casual</option><option>Unpaid</option></select></div>
+</div>
+<div class="form-row">
+<div class="field"><label for="leaveFrom">From *</label><input id="leaveFrom" type="date"></div>
+<div class="field"><label for="leaveTo">To *</label><input id="leaveTo" type="date"></div>
+</div>
+<div class="field"><label for="leaveReason">Reason</label><input id="leaveReason" type="text" placeholder="e.g. Family visit"></div>
+<p class="form-error" id="leaveError" role="alert" hidden></p>
+<div class="toolbar"><button class="btn" id="leaveSave" type="button">Record leave request</button></div>
+</form>
+<h3>Leave balances (this year)</h3>
+<div class="table-wrap"><table class="data-table">
+<thead><tr><th>Employee</th><th>Allowance (days)</th><th>Annual leave taken</th><th>Balance left</th><th>Sick</th><th>Casual</th><th>Unpaid</th></tr></thead>
+<tbody id="leaveBalanceBody"></tbody>
+</table></div>
+<h3>Leave requests</h3>
+<div class="table-wrap"><table class="data-table">
+<thead><tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody id="leaveTableBody"></tbody>
+</table></div>
+<p class="empty" id="leaveEmpty">No leave requests yet.</p>
+</section>
+
+<section class="panel tab-panel" id="tab-salary" role="tabpanel" hidden>
+<h2>Salary &amp; payslips</h2>
+<p class="sub">Payslips show basic salary plus a bonus you enter, minus a deduction you enter. No allowances are invented — if you leave bonus and deduction at 0, the payslip shows basic salary only. Net pay = basic + bonus − deduction.</p>
+<p class="salary-total">Monthly salary total (all employees): <strong id="salaryTotal">৳0</strong></p>
+<div class="table-wrap"><table class="data-table">
+<thead><tr><th>Employee</th><th>Basic (৳)</th><th>Bonus (৳)</th><th>Deduction (৳)</th><th>Net pay (৳)</th><th>Payslip</th></tr></thead>
+<tbody id="salaryTableBody"></tbody>
+</table></div>
+<p class="empty" id="salaryEmpty">Add employees first to see salary details.</p>
+<div id="payslipArea" hidden>
+<h3>Payslip</h3>
+<div id="payslipPrint" class="payslip"></div>
+<div class="toolbar"><button class="btn" id="printPayslip" type="button">Print payslip</button>
+<button class="btn btn-ghost" id="closePayslip" type="button">Close</button></div>
+</div>
+</section>
+
+<section class="panel tab-panel" id="tab-settings" role="tabpanel" hidden>
+<h2>Settings</h2>
+<p class="sub">These settings are saved on this device only.</p>
+<form id="settingsForm" onsubmit="return false">
+<div class="form-row">
+<div class="field"><label for="setCompany">Business name (shown on payslips)</label><input id="setCompany" type="text" placeholder="e.g. Your Business Name"></div>
+<div class="field"><label for="setLeave">Annual leave allowance (days per year)</label><input id="setLeave" type="number" min="0" max="60" step="1" value="20"></div>
+</div>
+<div class="toolbar"><button class="btn" id="settingsSave" type="button">Save settings</button></div>
+</form>
+<p class="sub">Your data lives only in this browser's local storage. Clearing browser data, or using a different browser or device, starts empty — there is no account and no sync, so export a JSON backup before you clear anything.</p>
+</section>
+</div>
+
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div>
+<p><strong>SP Employee Desk</strong> — a free employee directory, attendance and leave tracker by SP Siam Ahmed.</p>
+<p>Developed by SP Siam Ahmed — Full Stack Web Developer, CEO Nlith Agency</p>
+<p>Project by Nlith Agency — <a href="https://nlith-agency.netlify.app/">https://nlith-agency.netlify.app/</a></p>
+</div>
+<div>
+<p><a href="index.html">Employee desk</a> · <a href="features.html">Features</a> · <a href="how-to.html">How to use</a> · <a href="faq.html">FAQ</a></p>
+<p><a href="developer.html">Developer</a> · <a href="https://github.com/spiamahmed69/sp-employee-desk">GitHub repository</a></p>
+</div>
+</div></footer>
+<script src="js/modules/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

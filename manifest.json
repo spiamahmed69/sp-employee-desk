@@ -1,0 +1,16 @@
+{
+  "name": "SP Employee Desk",
+  "short_name": "Employee Desk",
+  "description": "Employee directory, attendance, leave tracker and salary payslips for a small business \u2014 in the browser, nothing uploaded.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f6f2ea",
+  "theme_color": "#1d3a5f",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
